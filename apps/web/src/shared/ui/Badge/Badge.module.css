@@ -1,0 +1,69 @@
+/* ─── Base ─── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: 999px;
+  font-family: var(--font-base);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ─── Variants ─── */
+
+.success {
+  color: var(--status-success);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.warning {
+  color: var(--status-warning);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.danger {
+  color: var(--status-danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.info {
+  color: var(--status-info);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.neutral {
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+/* ─── Sizes ─── */
+
+.sm {
+  padding: 2px var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.md {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* ─── Dot ─── */
+
+.dotEl {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}

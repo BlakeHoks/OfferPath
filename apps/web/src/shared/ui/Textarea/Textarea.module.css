@@ -1,0 +1,114 @@
+/* ─── Wrapper ────────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* ─── Label ──────────────────────────────────────────────── */
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.required {
+  color: var(--status-danger);
+}
+
+/* ─── Input wrapper ──────────────────────────────────────── */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.inputWrapper.hasError {
+  border-color: var(--status-danger);
+}
+
+.inputWrapper.hasError:focus-within {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.inputWrapper.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ─── Textarea ───────────────────────────────────────────── */
+.textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  cursor: text;
+  resize: vertical;
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.textarea:disabled {
+  cursor: not-allowed;
+}
+
+.textarea.resizeNone {
+  resize: none;
+}
+
+.textarea.resizeBoth {
+  resize: both;
+}
+
+/* Autofill override */
+.textarea:-webkit-autofill,
+.textarea:-webkit-autofill:hover,
+.textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px var(--bg-elevated) inset;
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--text-primary);
+}
+
+/* ─── Hint & Error ───────────────────────────────────────── */
+.hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--status-danger);
+  line-height: 1.4;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .inputWrapper {
+    transition: none;
+  }
+}

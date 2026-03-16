@@ -1,0 +1,39 @@
+/* ─── Base ─── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Padding ─── */
+
+.paddingNone { padding: 0; }
+.paddingSm   { padding: var(--space-4); }
+.paddingMd   { padding: var(--space-6); }
+.paddingLg   { padding: var(--space-8); }
+
+/* ─── Hoverable ─── */
+
+.hoverable {
+  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.hoverable:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hoverable {
+    transition: none;
+  }
+
+  .hoverable:hover {
+    transform: none;
+  }
+}
