@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── User ──────────────────────────────────────────────────────
+// id mirrors the Supabase Auth user UUID
+model User {
+  id             String        @id
+  email          String        @unique
+  telegramChatId String?
+
+  applications   Application[]
+  goals          Goal[]
+
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+// ── Application ───────────────────────────────────────────────
+model Application {
+  id        String        @id @default(uuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  company   String
+  position  String
+  status    AppStatus     @default(SENT)
+  link      String?
+  notes     String?
+
+  appliedAt DateTime      @default(now())
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([userId, appliedAt])
+}
+
+enum AppStatus {
+  SENT
+  HR_SCREEN
+  TECH_INTERVIEW
+  OFFER
+  REJECTED
+}
+
+// ── Goal ─────────────────────────────────────────────────────
+model Goal {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type      GoalType
+  target    Int
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([userId, type])
+}
+
+enum GoalType {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
