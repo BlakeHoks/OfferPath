@@ -1,0 +1,84 @@
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Input } from '@/shared/ui/Input/Input'
+import { Textarea } from '@/shared/ui/Textarea/Textarea'
+import { Button } from '@/shared/ui/Button/Button'
+import { Building2, Briefcase, Link } from 'lucide-react'
+import styles from './AddApplicationForm.module.css'
+
+const schema = z.object({
+  company: z.string().min(1, 'Обязательное поле'),
+  position: z.string().min(1, 'Обязательное поле'),
+  link: z
+    .string()
+    .url('Неверный URL')
+    .optional()
+    .or(z.literal('')),
+  notes: z.string().optional(),
+})
+
+type FormValues = z.infer<typeof schema>
+
+interface AddApplicationFormProps {
+  onSubmit: (values: FormValues) => Promise<void>
+  onCancel: () => void
+}
+
+export const AddApplicationForm = ({ onSubmit, onCancel }: AddApplicationFormProps) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+  })
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
+      <Input
+        label="Компания"
+        placeholder="Google, Яндекс..."
+        leftIcon={<Building2 size={16} />}
+        required
+        error={errors.company?.message}
+        {...register('company')}
+      />
+
+      <Input
+        label="Должность"
+        placeholder="Frontend Developer"
+        leftIcon={<Briefcase size={16} />}
+        required
+        error={errors.position?.message}
+        {...register('position')}
+      />
+
+      <Input
+        label="Ссылка на вакансию"
+        type="url"
+        placeholder="https://..."
+        leftIcon={<Link size={16} />}
+        error={errors.link?.message}
+        {...register('link')}
+      />
+
+      <Textarea
+        label="Заметки"
+        placeholder="Дополнительная информация..."
+        rows={3}
+        resize="none"
+        {...register('notes')}
+      />
+
+      <div className={styles.actions}>
+        <Button type="button" variant="ghost" onClick={onCancel}>
+          Отмена
+        </Button>
+        <Button type="submit" variant="cta" isLoading={isSubmitting}>
+          Добавить
+        </Button>
+      </div>
+    </form>
+  )
+}
