@@ -13,6 +13,11 @@ import { UpsertGoalDto } from './dto/upsert-goal.dto'
 export class GoalsController {
   constructor(private readonly goalsService: GoalsService) {}
 
+  @Get('progress')
+  getProgress(@CurrentUser() user: AuthUser) {
+    return this.goalsService.getProgress(user.id)
+  }
+
   @Get()
   findAll(@CurrentUser() user: AuthUser) {
     return this.goalsService.findAll(user.id)
