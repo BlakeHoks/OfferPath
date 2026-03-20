@@ -3,6 +3,7 @@ import { LandingPage } from '@/pages/LandingPage/LandingPage'
 import { LoginPage } from '@/pages/LoginPage/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage/RegisterPage'
 import { DashboardPage } from '@/pages/DashboardPage/DashboardPage'
+import { StatsPage } from '@/pages/StatsPage/StatsPage'
 import { ProtectedRoute } from './ProtectedRoute'
 
 export const Router = () => {
@@ -34,6 +35,15 @@ export const Router = () => {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/stats"
+        element={
+          <ProtectedRoute>
+            <StatsPage />
           </ProtectedRoute>
         }
       />
