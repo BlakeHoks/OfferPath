@@ -17,6 +17,7 @@ export class ApplicationsService {
   async findOne(id: string, userId: string) {
     const application = await this.prisma.application.findFirst({
       where: { id, userId },
+      include: { statusHistory: { orderBy: { changedAt: 'asc' } } },
     })
     if (!application) {
       throw new NotFoundException(`Application ${id} not found`)
@@ -26,15 +27,39 @@ export class ApplicationsService {
 
   create(userId: string, dto: CreateApplicationDto) {
     return this.prisma.application.create({
-      data: { ...dto, userId },
+      data: {
+        ...dto,
+        userId,
+        statusHistory: {
+          create: {
+            status: dto.status ?? 'SENT',
+            changedAt: dto.appliedAt ?? new Date(),
+          },
+        },
+      },
     })
   }
 
   async update(id: string, userId: string, dto: UpdateApplicationDto) {
-    await this.findOne(id, userId)
+    const existing = await this.prisma.application.findFirst({
+      where: { id, userId },
+    })
+    if (!existing) {
+      throw new NotFoundException(`Application ${id} not found`)
+    }
+
+    const statusChanged = dto.status && dto.status !== existing.status
+
     return this.prisma.application.update({
       where: { id },
-      data: dto,
+      data: {
+        ...dto,
+        ...(statusChanged && {
+          statusHistory: {
+            create: { status: dto.status! },
+          },
+        }),
+      },
     })
   }
 

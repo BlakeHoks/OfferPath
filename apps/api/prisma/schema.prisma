@@ -33,9 +33,11 @@ model Application {
   link      String?
   notes     String?
 
-  appliedAt DateTime      @default(now())
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  appliedAt      DateTime        @default(now())
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  statusHistory  StatusHistory[]
 
   @@index([userId])
   @@index([userId, appliedAt])
@@ -47,6 +49,19 @@ enum AppStatus {
   TECH_INTERVIEW
   OFFER
   REJECTED
+}
+
+// ── StatusHistory ────────────────────────────────────────────
+model StatusHistory {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  status        AppStatus
+  changedAt     DateTime    @default(now())
+
+  @@index([applicationId, changedAt])
+  @@map("status_history")
 }
 
 // ── Goal ─────────────────────────────────────────────────────
