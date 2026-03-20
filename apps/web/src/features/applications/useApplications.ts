@@ -30,6 +30,7 @@ export const useCreateApplication = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: ['goals', 'progress'] })
     },
   })
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Inbox, Plus } from 'lucide-react'
 import { AppShell } from '@/widgets/AppShell/AppShell'
+import { StatsWidget } from '@/widgets/StatsWidget/StatsWidget'
+import { GoalsWidget } from '@/widgets/GoalsWidget/GoalsWidget'
 import { ApplicationCard } from '@/entities/application/ApplicationCard/ApplicationCard'
 import { AddApplicationForm } from '@/features/applications/AddApplicationForm/AddApplicationForm'
 import {
@@ -45,6 +47,11 @@ export const DashboardPage = () => {
   return (
     <AppShell>
       <div className={styles.page}>
+        <div className={styles.widgets}>
+          <StatsWidget />
+          <GoalsWidget />
+        </div>
+
         <div className={styles.pageHeader}>
           <div>
             <h1 className={styles.title}>Мои отклики</h1>

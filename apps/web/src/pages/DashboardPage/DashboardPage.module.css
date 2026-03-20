@@ -35,7 +35,17 @@
   margin-top: var(--space-16);
 }
 
+.widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
 @media (max-width: 640px) {
+  .widgets {
+    grid-template-columns: 1fr;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }

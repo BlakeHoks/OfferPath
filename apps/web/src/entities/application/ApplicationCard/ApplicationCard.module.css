@@ -74,6 +74,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
 .meta {
@@ -89,6 +90,7 @@
   font-size: var(--text-xs);
   color: var(--text-muted);
   font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .link {
@@ -106,5 +108,11 @@
 }
 
 .statusSelect {
-  width: 160px;
+  flex-shrink: 0;
+  width: 220px;
+}
+
+/* Reduce chevron padding so text has room to breathe */
+.statusSelect select {
+  padding-right: var(--space-8);
 }
