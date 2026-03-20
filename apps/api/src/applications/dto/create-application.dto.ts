@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { AppStatus } from '@prisma/client'
-import { IsEnum, IsOptional, IsString, IsUrl, MinLength } from 'class-validator'
+import { IsDateString, IsEnum, IsOptional, IsString, IsUrl, MinLength } from 'class-validator'
 
 export class CreateApplicationDto {
   @ApiProperty({ example: 'Google' })
@@ -27,4 +27,9 @@ export class CreateApplicationDto {
   @IsString()
   @IsOptional()
   notes?: string
+
+  @ApiPropertyOptional({ example: '2026-03-20T00:00:00.000Z' })
+  @IsDateString()
+  @IsOptional()
+  appliedAt?: string
 }

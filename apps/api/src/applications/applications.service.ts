@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
+import { Prisma } from '@prisma/client'
 import { PrismaService } from '../prisma/prisma.service'
 import { CreateApplicationDto } from './dto/create-application.dto'
 import { UpdateApplicationDto } from './dto/update-application.dto'
@@ -74,5 +75,122 @@ export class ApplicationsService {
       where: { userId },
       _count: { status: true },
     })
+  }
+
+  async getStreak(userId: string) {
+    const rows = await this.prisma.$queryRaw<{ day: Date }[]>(
+      Prisma.sql`SELECT DISTINCT DATE("appliedAt") as day FROM "Application" WHERE "userId" = ${userId} ORDER BY day DESC`,
+    )
+
+    const days = rows.map((r) => r.day.toISOString().slice(0, 10))
+
+    const today = new Date()
+    const todayStr = today.toISOString().slice(0, 10)
+    const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10)
+
+    let currentStreak = 0
+    let longestStreak = 0
+    let streak = 0
+
+    // Calculate current streak (from today or yesterday backwards)
+    if (days.length > 0) {
+      const startIdx = days[0] === todayStr ? 0 : days[0] === yesterdayStr ? 0 : -1
+      if (startIdx === 0) {
+        let expected = new Date(days[0])
+        for (const dayStr of days) {
+          const expectedStr = expected.toISOString().slice(0, 10)
+          if (dayStr === expectedStr) {
+            currentStreak++
+            expected = new Date(expected.getTime() - 86400000)
+          } else {
+            break
+          }
+        }
+      }
+    }
+
+    // Calculate longest streak
+    for (let i = 0; i < days.length; i++) {
+      if (i === 0) {
+        streak = 1
+      } else {
+        const prev = new Date(days[i - 1])
+        const curr = new Date(days[i])
+        const diff = (prev.getTime() - curr.getTime()) / 86400000
+        streak = diff === 1 ? streak + 1 : 1
+      }
+      longestStreak = Math.max(longestStreak, streak)
+    }
+
+    return { currentStreak, longestStreak }
+  }
+
+  async getActivity(userId: string, days: number) {
+    const startDate = new Date()
+    startDate.setUTCHours(0, 0, 0, 0)
+    startDate.setUTCDate(startDate.getUTCDate() - days + 1)
+
+    const rows = await this.prisma.$queryRaw<{ day: Date; count: bigint }[]>(
+      Prisma.sql`
+        SELECT DATE("appliedAt") as day, COUNT(*)::bigint as count
+        FROM "Application"
+        WHERE "userId" = ${userId} AND "appliedAt" >= ${startDate}
+        GROUP BY day
+        ORDER BY day ASC
+      `,
+    )
+
+    const countByDay = new Map(
+      rows.map((r) => [r.day.toISOString().slice(0, 10), Number(r.count)]),
+    )
+
+    const result: { date: string; count: number }[] = []
+    const cursor = new Date(startDate)
+    const today = new Date()
+    today.setUTCHours(23, 59, 59, 999)
+
+    while (cursor <= today) {
+      const dateStr = cursor.toISOString().slice(0, 10)
+      result.push({ date: dateStr, count: countByDay.get(dateStr) ?? 0 })
+      cursor.setUTCDate(cursor.getUTCDate() + 1)
+    }
+
+    return result
+  }
+
+  async getMetrics(userId: string) {
+    const [total, activeCount, offerCount, avgResponse] = await Promise.all([
+      this.prisma.application.count({ where: { userId } }),
+      this.prisma.application.count({
+        where: { userId, status: { notIn: ['OFFER', 'REJECTED'] } },
+      }),
+      this.prisma.application.count({
+        where: { userId, status: 'OFFER' },
+      }),
+      this.prisma.$queryRaw<{ avg_days: number | null }[]>(
+        Prisma.sql`
+          SELECT AVG(EXTRACT(EPOCH FROM (sh."changedAt" - a."appliedAt")) / 86400)::float as avg_days
+          FROM "status_history" sh
+          JOIN "Application" a ON a.id = sh."applicationId"
+          WHERE a."userId" = ${userId}
+            AND sh.status != 'SENT'
+            AND sh.id = (
+              SELECT id FROM "status_history"
+              WHERE "applicationId" = sh."applicationId" AND status != 'SENT'
+              ORDER BY "changedAt" ASC
+              LIMIT 1
+            )
+        `,
+      ),
+    ])
+
+    return {
+      total,
+      activeCount,
+      offerConversionPct: total > 0 ? Math.round((offerCount / total) * 1000) / 10 : 0,
+      avgDaysToResponse: avgResponse[0]?.avg_days
+        ? Math.round(avgResponse[0].avg_days * 10) / 10
+        : null,
+    }
   }
 }

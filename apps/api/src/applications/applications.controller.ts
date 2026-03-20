@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common'
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger'
@@ -15,6 +16,7 @@ import type { AuthUser } from '../auth/jwt.strategy'
 import { ApplicationsService } from './applications.service'
 import { CreateApplicationDto } from './dto/create-application.dto'
 import { UpdateApplicationDto } from './dto/update-application.dto'
+import { ActivityQueryDto } from './dto/activity-query.dto'
 
 @ApiTags('applications')
 @ApiBearerAuth()
@@ -31,6 +33,21 @@ export class ApplicationsController {
   @Get('stats')
   getStats(@CurrentUser() user: AuthUser) {
     return this.applicationsService.getStats(user.id)
+  }
+
+  @Get('streak')
+  getStreak(@CurrentUser() user: AuthUser) {
+    return this.applicationsService.getStreak(user.id)
+  }
+
+  @Get('activity')
+  getActivity(@CurrentUser() user: AuthUser, @Query() query: ActivityQueryDto) {
+    return this.applicationsService.getActivity(user.id, query.days)
+  }
+
+  @Get('metrics')
+  getMetrics(@CurrentUser() user: AuthUser) {
+    return this.applicationsService.getMetrics(user.id)
   }
 
   @Get(':id')
