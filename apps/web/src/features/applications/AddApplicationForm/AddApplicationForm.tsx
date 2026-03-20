@@ -10,11 +10,7 @@ import styles from './AddApplicationForm.module.css'
 const schema = z.object({
   company: z.string().min(1, 'Обязательное поле'),
   position: z.string().min(1, 'Обязательное поле'),
-  link: z
-    .string()
-    .url('Неверный URL')
-    .optional()
-    .or(z.literal('')),
+  link: z.string().min(1, 'Обязательное поле').check(z.url({ error: 'Неверный URL' })),
   notes: z.string().optional(),
 })
 
@@ -59,6 +55,7 @@ export const AddApplicationForm = ({ onSubmit, onCancel }: AddApplicationFormPro
         type="url"
         placeholder="https://..."
         leftIcon={<Link size={16} />}
+        required
         error={errors.link?.message}
         {...register('link')}
       />
