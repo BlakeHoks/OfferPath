@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import { Inbox, Plus } from 'lucide-react'
+import { Inbox, Plus, LayoutGrid, Columns3 } from 'lucide-react'
+import clsx from 'clsx'
 import { AppShell } from '@/widgets/AppShell/AppShell'
 import { StatsWidget } from '@/widgets/StatsWidget/StatsWidget'
 import { GoalsWidget } from '@/widgets/GoalsWidget/GoalsWidget'
+import { StreakWidget } from '@/widgets/StreakWidget/StreakWidget'
 import { ApplicationDetailModal } from '@/widgets/ApplicationDetailModal/ApplicationDetailModal'
+import { KanbanBoard } from '@/widgets/KanbanBoard/KanbanBoard'
 import { ApplicationCard } from '@/entities/application/ApplicationCard/ApplicationCard'
 import { AddApplicationForm } from '@/features/applications/AddApplicationForm/AddApplicationForm'
 import {
@@ -22,6 +25,7 @@ import styles from './DashboardPage.module.css'
 export const DashboardPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null)
+  const [view, setView] = useState<'cards' | 'kanban'>('cards')
 
   const { data: applications, isLoading } = useApplications()
   const createApplication = useCreateApplication()
@@ -52,6 +56,7 @@ export const DashboardPage = () => {
         <div className={styles.widgets}>
           <StatsWidget />
           <GoalsWidget />
+          <StreakWidget />
         </div>
 
         <div className={styles.pageHeader}>
@@ -62,10 +67,31 @@ export const DashboardPage = () => {
             </p>
           </div>
 
-          <Button variant="cta" onClick={() => setIsModalOpen(true)}>
-            <Plus size={16} />
-            Добавить отклик
-          </Button>
+          <div className={styles.headerActions}>
+            <div className={styles.viewToggle}>
+              <button
+                type="button"
+                className={clsx(styles.viewBtn, view === 'cards' && styles.viewBtnActive)}
+                onClick={() => setView('cards')}
+                aria-label="Карточки"
+              >
+                <LayoutGrid size={16} />
+              </button>
+              <button
+                type="button"
+                className={clsx(styles.viewBtn, view === 'kanban' && styles.viewBtnActive)}
+                onClick={() => setView('kanban')}
+                aria-label="Канбан"
+              >
+                <Columns3 size={16} />
+              </button>
+            </div>
+
+            <Button variant="cta" onClick={() => setIsModalOpen(true)}>
+              <Plus size={16} />
+              Добавить отклик
+            </Button>
+          </div>
         </div>
 
         {isLoading && (
@@ -91,7 +117,7 @@ export const DashboardPage = () => {
           />
         )}
 
-        {!isLoading && applications && applications.length > 0 && (
+        {!isLoading && applications && applications.length > 0 && view === 'cards' && (
           <div className={styles.grid}>
             {applications.map((app) => (
               <ApplicationCard
@@ -103,6 +129,15 @@ export const DashboardPage = () => {
               />
             ))}
           </div>
+        )}
+
+        {!isLoading && applications && applications.length > 0 && view === 'kanban' && (
+          <KanbanBoard
+            applications={applications}
+            onStatusChange={handleStatusChange}
+            onDelete={handleDelete}
+            onOpen={setSelectedAppId}
+          />
         )}
       </div>
 
