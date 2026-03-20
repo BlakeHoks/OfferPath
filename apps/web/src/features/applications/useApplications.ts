@@ -42,6 +42,9 @@ export const useCreateApplication = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
       queryClient.invalidateQueries({ queryKey: ['goals', 'progress'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'streak'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'activity'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'metrics'] })
     },
   })
 }
@@ -56,6 +59,8 @@ export const useUpdateApplication = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
       queryClient.invalidateQueries({ queryKey: ['applications', 'stats'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'streak'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'metrics'] })
     },
   })
 }
@@ -70,6 +75,9 @@ export const useDeleteApplication = () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
       queryClient.invalidateQueries({ queryKey: ['applications', 'stats'] })
       queryClient.invalidateQueries({ queryKey: ['goals', 'progress'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'streak'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'activity'] })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'metrics'] })
     },
   })
 }
