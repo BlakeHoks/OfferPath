@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
+import clsx from 'clsx'
 import { useAuth } from '@/features/auth/useAuth'
 import styles from './AppShell.module.css'
 
@@ -20,9 +21,30 @@ export const AppShell = ({ children }: AppShellProps) => {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link to="/" className={styles.logo}>
-          OfferPath
-        </Link>
+        <div className={styles.leftArea}>
+          <Link to="/" className={styles.logo}>
+            OfferPath
+          </Link>
+
+          <nav className={styles.nav}>
+            <NavLink
+              to="/dashboard"
+              className={({ isActive }) =>
+                clsx(styles.navLink, isActive && styles.navLinkActive)
+              }
+            >
+              Дашборд
+            </NavLink>
+            <NavLink
+              to="/stats"
+              className={({ isActive }) =>
+                clsx(styles.navLink, isActive && styles.navLinkActive)
+              }
+            >
+              Статистика
+            </NavLink>
+          </nav>
+        </div>
 
         <div className={styles.userArea}>
           {user?.email && (

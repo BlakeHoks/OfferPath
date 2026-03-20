@@ -20,6 +20,38 @@
   border-bottom: 1px solid var(--border);
 }
 
+.leftArea {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navLink {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background: var(--surface);
+  opacity: 1;
+}
+
+.navLinkActive {
+  color: var(--accent);
+  background: rgba(94, 106, 210, 0.1);
+}
+
 .logo {
   font-size: var(--text-base);
   font-weight: 700;
@@ -83,6 +115,10 @@
 @media (max-width: 640px) {
   .header {
     padding: 0 var(--space-4);
+  }
+
+  .nav {
+    display: none;
   }
 
   .email {
