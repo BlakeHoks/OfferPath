@@ -44,6 +44,7 @@ export const useUpdateApplication = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'stats'] })
     },
   })
 }
@@ -56,6 +57,8 @@ export const useDeleteApplication = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: ['applications', 'stats'] })
+      queryClient.invalidateQueries({ queryKey: ['goals', 'progress'] })
     },
   })
 }

@@ -21,6 +21,14 @@ export const APP_STATUS_LABEL: Record<AppStatus, string> = {
   REJECTED: 'Отказ',
 }
 
+export const STATUS_COLOR: Record<AppStatus, string> = {
+  SENT: '#8A8F98',
+  HR_SCREEN: '#3b82f6',
+  TECH_INTERVIEW: '#f59e0b',
+  OFFER: '#22c55e',
+  REJECTED: '#ef4444',
+}
+
 export const APP_STATUS_OPTIONS: { value: AppStatus; label: string }[] = [
   { value: 'SENT', label: 'Отправлен' },
   { value: 'HR_SCREEN', label: 'HR-скрининг' },

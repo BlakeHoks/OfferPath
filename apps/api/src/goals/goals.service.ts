@@ -27,9 +27,9 @@ export class GoalsService {
 
     const [goals, dailyCount, weeklyCount, monthlyCount] = await Promise.all([
       this.prisma.goal.findMany({ where: { userId } }),
-      this.prisma.application.count({ where: { userId, createdAt: { gte: todayStart } } }),
-      this.prisma.application.count({ where: { userId, createdAt: { gte: weekStart } } }),
-      this.prisma.application.count({ where: { userId, createdAt: { gte: monthStart } } }),
+      this.prisma.application.count({ where: { userId, appliedAt: { gte: todayStart } } }),
+      this.prisma.application.count({ where: { userId, appliedAt: { gte: weekStart } } }),
+      this.prisma.application.count({ where: { userId, appliedAt: { gte: monthStart } } }),
     ])
 
     const goalByType = Object.fromEntries(goals.map((g) => [g.type, g.target]))

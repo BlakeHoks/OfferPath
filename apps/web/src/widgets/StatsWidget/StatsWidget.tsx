@@ -3,7 +3,7 @@ import type { TooltipProps } from 'recharts'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
 import { useStats } from '@/features/applications/useStats'
-import { APP_STATUS_LABEL, type AppStatus } from '@/entities/application/types'
+import { APP_STATUS_LABEL, STATUS_COLOR, type AppStatus } from '@/entities/application/types'
 import styles from './StatsWidget.module.css'
 
 const STATUS_ORDER: AppStatus[] = [
@@ -13,16 +13,6 @@ const STATUS_ORDER: AppStatus[] = [
   'OFFER',
   'REJECTED',
 ]
-
-// Colors aligned with Badge variants in ApplicationCard:
-// SENT=neutral, HR_SCREEN=info, TECH_INTERVIEW=warning, OFFER=success, REJECTED=danger
-const STATUS_COLOR: Record<AppStatus, string> = {
-  SENT: '#8A8F98',
-  HR_SCREEN: '#3b82f6',
-  TECH_INTERVIEW: '#f59e0b',
-  OFFER: '#22c55e',
-  REJECTED: '#ef4444',
-}
 
 const PLACEHOLDER_DATA = [{ value: 1 }]
 

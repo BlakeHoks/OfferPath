@@ -30,7 +30,7 @@ export const ApplicationCard = ({
   onDelete,
   className,
 }: ApplicationCardProps) => {
-  const { id, company, position, status, link, appliedAt } = application
+  const { id, company, position, status, link, notes, appliedAt } = application
 
   const formattedDate = new Date(appliedAt).toLocaleDateString('ru-RU', {
     day: 'numeric',
@@ -61,6 +61,8 @@ export const ApplicationCard = ({
           </button>
         </div>
       </div>
+
+      {notes && <p className={styles.notes}>{notes}</p>}
 
       <div className={styles.footer}>
         <div className={styles.meta}>
