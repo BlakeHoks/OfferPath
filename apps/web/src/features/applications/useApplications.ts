@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/shared/lib/apiClient'
-import type { Application, AppStatus } from '@/entities/application/types'
+import type { Application, ApplicationDetail, AppStatus } from '@/entities/application/types'
 
 const QUERY_KEY = ['applications']
 
@@ -11,6 +11,17 @@ export const useApplications = () => {
       const { data } = await apiClient.get<Application[]>('/applications')
       return data
     },
+  })
+}
+
+export const useApplication = (id: string | null) => {
+  return useQuery<ApplicationDetail>({
+    queryKey: ['applications', id],
+    queryFn: async () => {
+      const { data } = await apiClient.get<ApplicationDetail>(`/applications/${id}`)
+      return data
+    },
+    enabled: !!id,
   })
 }
 

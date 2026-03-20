@@ -21,6 +21,7 @@ interface ApplicationCardProps {
   application: Application
   onStatusChange: (id: string, status: AppStatus) => void
   onDelete: (id: string) => void
+  onOpen?: (id: string) => void
   className?: string
 }
 
@@ -28,6 +29,7 @@ export const ApplicationCard = ({
   application,
   onStatusChange,
   onDelete,
+  onOpen,
   className,
 }: ApplicationCardProps) => {
   const { id, company, position, status, link, notes, appliedAt } = application
@@ -41,7 +43,13 @@ export const ApplicationCard = ({
   return (
     <Card className={clsx(styles.card, className)} padding="md">
       <div className={styles.header}>
-        <div className={styles.info}>
+        <div
+          className={clsx(styles.info, onOpen && styles.infoClickable)}
+          role={onOpen ? 'button' : undefined}
+          tabIndex={onOpen ? 0 : undefined}
+          onClick={() => onOpen?.(id)}
+          onKeyDown={(e) => { if (e.key === 'Enter') onOpen?.(id) }}
+        >
           <p className={styles.company}>{company}</p>
           <p className={styles.position}>{position}</p>
         </div>

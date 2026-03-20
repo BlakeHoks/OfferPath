@@ -3,6 +3,7 @@ import { Inbox, Plus } from 'lucide-react'
 import { AppShell } from '@/widgets/AppShell/AppShell'
 import { StatsWidget } from '@/widgets/StatsWidget/StatsWidget'
 import { GoalsWidget } from '@/widgets/GoalsWidget/GoalsWidget'
+import { ApplicationDetailModal } from '@/widgets/ApplicationDetailModal/ApplicationDetailModal'
 import { ApplicationCard } from '@/entities/application/ApplicationCard/ApplicationCard'
 import { AddApplicationForm } from '@/features/applications/AddApplicationForm/AddApplicationForm'
 import {
@@ -20,6 +21,7 @@ import styles from './DashboardPage.module.css'
 
 export const DashboardPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [selectedAppId, setSelectedAppId] = useState<string | null>(null)
 
   const { data: applications, isLoading } = useApplications()
   const createApplication = useCreateApplication()
@@ -97,6 +99,7 @@ export const DashboardPage = () => {
                 application={app}
                 onStatusChange={handleStatusChange}
                 onDelete={handleDelete}
+                onOpen={setSelectedAppId}
               />
             ))}
           </div>
@@ -115,6 +118,12 @@ export const DashboardPage = () => {
           onCancel={() => setIsModalOpen(false)}
         />
       </Modal>
+
+      <ApplicationDetailModal
+        applicationId={selectedAppId}
+        isOpen={!!selectedAppId}
+        onClose={() => setSelectedAppId(null)}
+      />
     </AppShell>
   )
 }

@@ -13,6 +13,16 @@ export interface Application {
   updatedAt: string
 }
 
+export interface StatusHistoryEntry {
+  id: string
+  status: AppStatus
+  changedAt: string
+}
+
+export interface ApplicationDetail extends Application {
+  statusHistory: StatusHistoryEntry[]
+}
+
 export const APP_STATUS_LABEL: Record<AppStatus, string> = {
   SENT: 'Отправлен',
   HR_SCREEN: 'HR-скрининг',
