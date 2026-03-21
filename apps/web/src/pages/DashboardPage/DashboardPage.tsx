@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Inbox, Plus, LayoutGrid, Columns3 } from 'lucide-react'
+import { Inbox, Plus, LayoutGrid, Columns3, List } from 'lucide-react'
 import clsx from 'clsx'
 import { AppShell } from '@/widgets/AppShell/AppShell'
 import { StatsWidget } from '@/widgets/StatsWidget/StatsWidget'
@@ -7,6 +7,7 @@ import { GoalsWidget } from '@/widgets/GoalsWidget/GoalsWidget'
 import { StreakWidget } from '@/widgets/StreakWidget/StreakWidget'
 import { ApplicationDetailModal } from '@/widgets/ApplicationDetailModal/ApplicationDetailModal'
 import { KanbanBoard } from '@/widgets/KanbanBoard/KanbanBoard'
+import { ApplicationsTable } from '@/entities/application/ApplicationsTable/ApplicationsTable'
 import { ApplicationCard } from '@/entities/application/ApplicationCard/ApplicationCard'
 import { AddApplicationForm } from '@/features/applications/AddApplicationForm/AddApplicationForm'
 import {
@@ -19,13 +20,14 @@ import { Modal } from '@/shared/ui/Modal/Modal'
 import { Button } from '@/shared/ui/Button/Button'
 import { EmptyState } from '@/shared/ui/EmptyState/EmptyState'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
+import { Tooltip } from '@/shared/ui/Tooltip/Tooltip'
 import type { AppStatus } from '@/entities/application/types'
 import styles from './DashboardPage.module.css'
 
 export const DashboardPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null)
-  const [view, setView] = useState<'cards' | 'kanban'>('cards')
+  const [view, setView] = useState<'cards' | 'kanban' | 'table'>('cards')
 
   const { data: applications, isLoading } = useApplications()
   const createApplication = useCreateApplication()
@@ -69,22 +71,36 @@ export const DashboardPage = () => {
 
           <div className={styles.headerActions}>
             <div className={styles.viewToggle}>
-              <button
-                type="button"
-                className={clsx(styles.viewBtn, view === 'cards' && styles.viewBtnActive)}
-                onClick={() => setView('cards')}
-                aria-label="Карточки"
-              >
-                <LayoutGrid size={16} />
-              </button>
-              <button
-                type="button"
-                className={clsx(styles.viewBtn, view === 'kanban' && styles.viewBtnActive)}
-                onClick={() => setView('kanban')}
-                aria-label="Канбан"
-              >
-                <Columns3 size={16} />
-              </button>
+              <Tooltip content="Карточки" placement="bottom">
+                <button
+                  type="button"
+                  className={clsx(styles.viewBtn, view === 'cards' && styles.viewBtnActive)}
+                  onClick={() => setView('cards')}
+                  aria-label="Карточки"
+                >
+                  <LayoutGrid size={16} />
+                </button>
+              </Tooltip>
+              <Tooltip content="Канбан" placement="bottom">
+                <button
+                  type="button"
+                  className={clsx(styles.viewBtn, view === 'kanban' && styles.viewBtnActive)}
+                  onClick={() => setView('kanban')}
+                  aria-label="Канбан"
+                >
+                  <Columns3 size={16} />
+                </button>
+              </Tooltip>
+              <Tooltip content="Таблица" placement="bottom">
+                <button
+                  type="button"
+                  className={clsx(styles.viewBtn, view === 'table' && styles.viewBtnActive)}
+                  onClick={() => setView('table')}
+                  aria-label="Таблица"
+                >
+                  <List size={16} />
+                </button>
+              </Tooltip>
             </div>
 
             <Button variant="cta" onClick={() => setIsModalOpen(true)}>
@@ -133,6 +149,15 @@ export const DashboardPage = () => {
 
         {!isLoading && applications && applications.length > 0 && view === 'kanban' && (
           <KanbanBoard
+            applications={applications}
+            onStatusChange={handleStatusChange}
+            onDelete={handleDelete}
+            onOpen={setSelectedAppId}
+          />
+        )}
+
+        {!isLoading && applications && applications.length > 0 && view === 'table' && (
+          <ApplicationsTable
             applications={applications}
             onStatusChange={handleStatusChange}
             onDelete={handleDelete}
