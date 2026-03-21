@@ -1,14 +1,15 @@
 import { Link, Navigate } from 'react-router-dom'
 import {
-  BarChart2,
+  ArrowRight,
   Bell,
   CheckCircle,
-  Layers,
+  Flame,
+  Kanban,
+  LayoutDashboard,
+  PlusCircle,
   Target,
   TrendingUp,
-  ArrowRight,
-  PlusCircle,
-  Activity,
+  UserCircle,
 } from 'lucide-react'
 import { Card } from '@/shared/ui/Card/Card'
 import { useAuth } from '@/features/auth/useAuth'
@@ -18,32 +19,32 @@ const features = [
   {
     icon: <PlusCircle size={24} />,
     title: 'Трекинг откликов',
-    description: 'Фиксируй каждый отклик — компания, должность, ссылка на вакансию.',
+    description: 'Фиксируй каждый отклик — компания, должность, ссылка. Карточки, таблица или канбан на выбор.',
   },
   {
-    icon: <Layers size={24} />,
-    title: 'Статусы воронки',
-    description: 'Отправлен → HR-скрининг → Техническое → Оффер или Отказ.',
-  },
-  {
-    icon: <BarChart2 size={24} />,
-    title: 'Статистика активности',
-    description: 'Сколько откликов отправлено, какова конверсия на каждом этапе.',
-  },
-  {
-    icon: <Target size={24} />,
-    title: 'Цели по откликам',
-    description: 'Ставь дневные, недельные и месячные цели — держи темп.',
+    icon: <Kanban size={24} />,
+    title: 'Канбан-доска',
+    description: 'Перетаскивай отклики между статусами — от отправки до оффера, drag & drop.',
   },
   {
     icon: <TrendingUp size={24} />,
-    title: 'Воронка конверсии',
-    description: 'Видь реальную картину: сколько откликов превращается в офферы.',
+    title: 'Аналитика и воронка',
+    description: 'Конверсия по этапам, график активности, ключевые метрики — всё на одной странице.',
+  },
+  {
+    icon: <Target size={24} />,
+    title: 'Цели и стрики',
+    description: 'Дневные, недельные и месячные цели. Серия дней без пропусков — держи темп.',
   },
   {
     icon: <Bell size={24} />,
-    title: 'Telegram-уведомления',
-    description: 'Получай напоминания и отчёты прямо в Telegram-бот.',
+    title: 'Telegram-бот',
+    description: 'Ежедневный дайджест, напоминания по неактивным откликам — прямо в Telegram.',
+  },
+  {
+    icon: <UserCircle size={24} />,
+    title: 'Профиль и онбординг',
+    description: 'Целевые должности с автоподстановкой. Настройка за 2 шага после регистрации.',
   },
 ]
 
@@ -51,20 +52,20 @@ const steps = [
   {
     number: '01',
     icon: <PlusCircle size={28} />,
-    title: 'Добавь отклик',
-    description: 'Укажи компанию, должность и ссылку на вакансию за несколько секунд.',
+    title: 'Зарегистрируйся',
+    description: 'Укажи целевые должности и подключи Telegram-бот за пару минут.',
   },
   {
     number: '02',
-    icon: <CheckCircle size={28} />,
-    title: 'Отслеживай статус',
-    description: 'Обновляй статус отклика по мере продвижения по воронке.',
+    icon: <LayoutDashboard size={28} />,
+    title: 'Веди отклики',
+    description: 'Добавляй вакансии, обновляй статусы на канбан-доске или в таблице.',
   },
   {
     number: '03',
-    icon: <Activity size={28} />,
-    title: 'Анализируй прогресс',
-    description: 'Смотри статистику, отслеживай цели и улучшай свою стратегию.',
+    icon: <Flame size={28} />,
+    title: 'Держи темп',
+    description: 'Следи за стриками, выполняй цели и анализируй воронку конверсии.',
   },
 ]
 
@@ -106,8 +107,8 @@ export const LandingPage = () => {
               <span className={styles.heroAccent}>поиском работы</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              Фиксируй каждый отклик, отслеживай статусы, анализируй воронку и ставь цели.
-              Больше не теряй нити в таблицах и заметках.
+              Канбан-доска, воронка конверсии, стрики, цели и Telegram-уведомления.
+              Все отклики под контролем — без таблиц и заметок.
             </p>
             <div className={styles.heroCta}>
               <Link to="/register" className={styles.btnCta}>
@@ -129,7 +130,7 @@ export const LandingPage = () => {
                 Всё для эффективного поиска
               </h2>
               <p className={styles.sectionSubtitle}>
-                Инструменты, которые дают ясность на каждом этапе
+                Канбан, аналитика, стрики и Telegram-бот — всё в одном месте
               </p>
             </div>
             <ul className={styles.featuresGrid} role="list">
@@ -158,7 +159,7 @@ export const LandingPage = () => {
               <h2 id="how-heading" className={styles.sectionTitle}>
                 Как это работает
               </h2>
-              <p className={styles.sectionSubtitle}>Три шага до полного контроля</p>
+              <p className={styles.sectionSubtitle}>От регистрации до первого оффера</p>
             </div>
             <ol className={styles.stepsGrid} role="list">
               {steps.map((step) => (
