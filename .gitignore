@@ -13,8 +13,9 @@ apps/api/dist/
 # Environment — НИКОГДА не коммитить
 .env
 .env.local
+.env.prod
 .env.*.local
-# .env.example — коммитить, он без секретов
+# .env.example / .env.prod.example — коммитить, они без секретов
 
 # Logs
 *.log
