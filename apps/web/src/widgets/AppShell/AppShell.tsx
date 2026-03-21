@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { LogOut, UserCircle } from 'lucide-react'
 import clsx from 'clsx'
 import { useAuth } from '@/features/auth/useAuth'
 import styles from './AppShell.module.css'
@@ -47,9 +47,16 @@ export const AppShell = ({ children }: AppShellProps) => {
         </div>
 
         <div className={styles.userArea}>
-          {user?.email && (
-            <span className={styles.email}>{user.email}</span>
-          )}
+          <NavLink
+            to="/profile"
+            className={({ isActive }) =>
+              clsx(styles.profileLink, isActive && styles.profileLinkActive)
+            }
+            aria-label="Профиль"
+          >
+            <UserCircle size={16} />
+            <span className={styles.profileEmail}>{user?.email}</span>
+          </NavLink>
           <button
             type="button"
             className={styles.logoutBtn}

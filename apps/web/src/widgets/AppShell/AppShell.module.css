@@ -71,10 +71,30 @@
   gap: var(--space-4);
 }
 
-.email {
-  font-size: var(--text-sm);
+.profileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
   color: var(--text-muted);
-  max-width: 200px;
+  font-size: var(--text-sm);
+  transition: color var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+
+.profileLink:hover {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.profileLinkActive {
+  color: var(--accent);
+  background: rgba(94, 106, 210, 0.1);
+}
+
+.profileEmail {
+  max-width: 160px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -121,7 +141,7 @@
     display: none;
   }
 
-  .email {
+  .profileEmail {
     display: none;
   }
 
