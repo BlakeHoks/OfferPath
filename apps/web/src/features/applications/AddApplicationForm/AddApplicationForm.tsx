@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { Input } from '@/shared/ui/Input/Input'
 import { Textarea } from '@/shared/ui/Textarea/Textarea'
 import { Button } from '@/shared/ui/Button/Button'
+import { useProfile } from '@/features/profile/useProfile'
 import { Building2, Briefcase, Link } from 'lucide-react'
 import styles from './AddApplicationForm.module.css'
 
@@ -25,10 +26,21 @@ export const AddApplicationForm = ({ onSubmit, onCancel }: AddApplicationFormPro
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
   })
+
+  const { data: profileData } = useProfile()
+  const positionValue = watch('position', '')
+  const suggestions = profileData?.positions.filter((p) => p.trim().length > 0) ?? []
+  const showSuggestions = suggestions.length > 0 && positionValue !== suggestions.find((s) => s === positionValue)
+
+  const handlePickPosition = (position: string) => {
+    setValue('position', position, { shouldValidate: true })
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
@@ -41,14 +53,30 @@ export const AddApplicationForm = ({ onSubmit, onCancel }: AddApplicationFormPro
         {...register('company')}
       />
 
-      <Input
-        label="Должность"
-        placeholder="Frontend Developer"
-        leftIcon={<Briefcase size={16} />}
-        required
-        error={errors.position?.message}
-        {...register('position')}
-      />
+      <div className={styles.positionField}>
+        <Input
+          label="Должность"
+          placeholder="Frontend Developer"
+          leftIcon={<Briefcase size={16} />}
+          required
+          error={errors.position?.message}
+          {...register('position')}
+        />
+        {showSuggestions && (
+          <div className={styles.suggestions}>
+            {suggestions.map((pos) => (
+              <button
+                key={pos}
+                type="button"
+                className={styles.suggestion}
+                onClick={() => handlePickPosition(pos)}
+              >
+                {pos}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       <Input
         label="Ссылка на вакансию"

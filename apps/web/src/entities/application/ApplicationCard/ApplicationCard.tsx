@@ -40,16 +40,21 @@ export const ApplicationCard = ({
     year: 'numeric',
   })
 
+  const handleCardClick = () => {
+    onOpen?.(id)
+  }
+
   return (
-    <Card className={clsx(styles.card, className)} padding="md">
+    <Card
+      className={clsx(styles.card, onOpen && styles.cardClickable, className)}
+      padding="md"
+      onClick={handleCardClick}
+      role={onOpen ? 'button' : undefined}
+      tabIndex={onOpen ? 0 : undefined}
+      onKeyDown={(e: React.KeyboardEvent) => { if (e.key === 'Enter') onOpen?.(id) }}
+    >
       <div className={styles.header}>
-        <div
-          className={clsx(styles.info, onOpen && styles.infoClickable)}
-          role={onOpen ? 'button' : undefined}
-          tabIndex={onOpen ? 0 : undefined}
-          onClick={() => onOpen?.(id)}
-          onKeyDown={(e) => { if (e.key === 'Enter') onOpen?.(id) }}
-        >
+        <div className={styles.info}>
           <p className={styles.company}>{company}</p>
           <p className={styles.position}>{position}</p>
         </div>
@@ -63,7 +68,7 @@ export const ApplicationCard = ({
             type="button"
             className={styles.deleteBtn}
             aria-label="Удалить отклик"
-            onClick={() => onDelete(id)}
+            onClick={(e) => { e.stopPropagation(); onDelete(id) }}
           >
             <Trash2 size={15} />
           </button>
@@ -72,7 +77,8 @@ export const ApplicationCard = ({
 
       {notes && <p className={styles.notes}>{notes}</p>}
 
-      <div className={styles.footer}>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      <div className={styles.footer} onClick={(e) => e.stopPropagation()}>
         <div className={styles.meta}>
           <span className={styles.date}>
             <Calendar size={13} />

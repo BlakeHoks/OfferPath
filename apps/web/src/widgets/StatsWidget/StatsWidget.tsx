@@ -1,7 +1,9 @@
 import { PieChart, Pie, Cell, Tooltip } from 'recharts'
 import type { TooltipProps } from 'recharts'
+import { Info } from 'lucide-react'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
+import { Tooltip as UiTooltip } from '@/shared/ui/Tooltip/Tooltip'
 import { useStats } from '@/features/applications/useStats'
 import { APP_STATUS_LABEL, STATUS_COLOR, type AppStatus } from '@/entities/application/types'
 import styles from './StatsWidget.module.css'
@@ -53,7 +55,14 @@ export const StatsWidget = () => {
 
   return (
     <Card className={styles.card}>
-      <p className={styles.title}>Статистика</p>
+      <div className={styles.header}>
+        <p className={styles.title}>Статистика</p>
+        <UiTooltip content="Распределение откликов по статусам" placement="bottom">
+          <button type="button" className={styles.infoBtn} aria-label="Подробнее о статистике">
+            <Info size={16} />
+          </button>
+        </UiTooltip>
+      </div>
 
       {isLoading ? (
         <>

@@ -1,9 +1,12 @@
 .card {
+  display: flex;
+  flex-direction: column;
   transition: border-color var(--duration) var(--ease);
 }
 
 .card:hover {
-  border-color: var(--border-glass);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--surface-hover);
 }
 
 .header {
@@ -21,17 +24,11 @@
   min-width: 0;
 }
 
-.infoClickable {
+.cardClickable {
   cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: background var(--duration) var(--ease);
 }
 
-.infoClickable:hover {
-  background: var(--surface-hover);
-}
-
-.infoClickable:focus-visible {
+.cardClickable:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -101,6 +98,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
+  margin-top: auto;
 }
 
 .meta {
@@ -138,7 +136,3 @@
   width: 220px;
 }
 
-/* Reduce chevron padding so text has room to breathe */
-.statusSelect select {
-  padding-right: var(--space-8);
-}

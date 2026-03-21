@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import clsx from 'clsx'
 import styles from './Card.module.css'
 
-interface CardProps {
+interface CardProps extends React.HTMLAttributes<HTMLElement> {
   children: ReactNode
   className?: string
   padding?: 'none' | 'sm' | 'md' | 'lg'

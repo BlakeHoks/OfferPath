@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, type CSSProperties } from 'react'
-import { Pencil, Check, X, CheckCircle } from 'lucide-react'
+import { Pencil, Check, X, CheckCircle, Info } from 'lucide-react'
 import clsx from 'clsx'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
+import { Tooltip } from '@/shared/ui/Tooltip/Tooltip'
 import { useToast } from '@/shared/ui/Toast/useToast'
 import { useGoals, useUpsertGoal } from '@/features/goals/useGoals'
 import { useProgress, type ProgressItem } from '@/features/goals/useProgress'
@@ -82,16 +83,18 @@ const GoalRow = ({ type, target, current }: GoalRowProps) => {
             {isDone && (
               <CheckCircle size={14} className={styles.doneIcon} aria-hidden="true" />
             )}
-            <button
-              className={clsx(styles.iconBtn, styles.editBtn, isDone && styles.editBtnDone)}
-              onClick={() => {
-                setValue(String(target ?? ''))
-                setEditing(true)
-              }}
-              aria-label={`Редактировать цель: ${GOAL_TYPE_LABEL[type]}`}
-            >
-              <Pencil size={14} />
-            </button>
+            <Tooltip content="Редактировать цель" placement="left">
+              <button
+                className={clsx(styles.iconBtn, styles.editBtn, isDone && styles.editBtnDone)}
+                onClick={() => {
+                  setValue(String(target ?? ''))
+                  setEditing(true)
+                }}
+                aria-label={`Редактировать цель: ${GOAL_TYPE_LABEL[type]}`}
+              >
+                <Pencil size={14} />
+              </button>
+            </Tooltip>
           </div>
         )}
       </div>
@@ -140,7 +143,14 @@ export const GoalsWidget = () => {
 
   return (
     <Card className={styles.card}>
-      <p className={styles.title}>Цели</p>
+      <div className={styles.header}>
+        <p className={styles.title}>Цели</p>
+        <Tooltip content="Установите цели по количеству откликов" placement="bottom">
+          <button type="button" className={styles.infoBtn} aria-label="Подробнее о целях">
+            <Info size={16} />
+          </button>
+        </Tooltip>
+      </div>
 
       {goalsLoading ? (
         <div className={styles.list}>

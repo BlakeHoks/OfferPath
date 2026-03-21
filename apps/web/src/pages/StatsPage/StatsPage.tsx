@@ -84,8 +84,6 @@ export const StatsPage = () => {
   return (
     <AppShell>
       <div className={styles.page}>
-        <h1 className={styles.pageTitle}>Статистика</h1>
-
         {/* KPI Cards */}
         <div className={styles.metricsGrid}>
           {kpis.map((kpi) => (
@@ -124,8 +122,8 @@ export const StatsPage = () => {
                   <PieChart width={200} height={200}>
                     <Pie
                       data={isEmpty ? PLACEHOLDER_DATA : chartData}
-                      cx={95}
-                      cy={95}
+                      cx={100}
+                      cy={100}
                       innerRadius={68}
                       outerRadius={90}
                       dataKey="value"

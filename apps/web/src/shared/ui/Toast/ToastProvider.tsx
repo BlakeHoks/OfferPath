@@ -7,7 +7,7 @@ export const ToastProvider = () => {
   const { toasts, dismiss } = useToastStore()
 
   return ReactDOM.createPortal(
-    <div className={styles.container} role="region" aria-label="Уведомления">
+    <div className={styles.container} role="region" aria-label="Уведомления" aria-live="polite" aria-atomic="false">
       {toasts.map((toast) => (
         <Toast
           key={toast.id}

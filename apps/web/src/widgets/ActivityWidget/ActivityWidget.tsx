@@ -35,6 +35,11 @@ const ChartTooltip = ({
   )
 }
 
+const prefersReducedMotion =
+  typeof window !== 'undefined'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false
+
 export const ActivityWidget = () => {
   const [days, setDays] = useState<number>(30)
   const { data, isLoading } = useActivity(days)
@@ -52,6 +57,8 @@ export const ActivityWidget = () => {
               type="button"
               className={clsx(styles.toggleBtn, days === p && styles.toggleBtnActive)}
               onClick={() => setDays(p)}
+              aria-pressed={days === p}
+              aria-label={`${p} дней`}
             >
               {p}д
             </button>
@@ -92,6 +99,7 @@ export const ActivityWidget = () => {
                 stroke="#5e6ad2"
                 strokeWidth={2}
                 fill="url(#activityGradient)"
+                isAnimationActive={!prefersReducedMotion}
                 animationDuration={400}
                 animationEasing="ease-out"
               />

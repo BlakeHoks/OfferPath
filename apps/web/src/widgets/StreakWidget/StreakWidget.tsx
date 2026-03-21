@@ -1,6 +1,7 @@
-import { Flame } from 'lucide-react'
+import { Flame, Info } from 'lucide-react'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
+import { Tooltip } from '@/shared/ui/Tooltip/Tooltip'
 import { useStreak } from '@/features/stats/useStatsPage'
 import { pluralize } from '@/shared/lib/pluralize'
 import styles from './StreakWidget.module.css'
@@ -14,7 +15,14 @@ export const StreakWidget = () => {
 
   return (
     <Card className={styles.card}>
-      <p className={styles.title}>Стрик</p>
+      <div className={styles.header}>
+        <p className={styles.title}>Стрик</p>
+        <Tooltip content="Серия дней подряд с хотя бы одним откликом" placement="bottom">
+          <button type="button" className={styles.infoBtn} aria-label="Что такое стрик">
+            <Info size={16} />
+          </button>
+        </Tooltip>
+      </div>
 
       {isLoading ? (
         <div className={styles.skeletons}>

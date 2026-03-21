@@ -17,6 +17,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   scroll-snap-align: start;
   transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
