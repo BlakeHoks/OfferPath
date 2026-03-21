@@ -1,6 +1,74 @@
 services:
 
-  # ── API (NestJS) ─────────────────────────────────────────────
+  # ── Database (PostgreSQL) ───────────────────────────────────
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./supabase/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+  # ── Auth (GoTrue) ───────────────────────────────────────────
+  auth:
+    image: supabase/gotrue:v2.143.0
+    restart: unless-stopped
+    environment:
+      GOTRUE_DB_DRIVER: postgres
+      DATABASE_URL: postgres://gotrue:gotrue_password@db:5432/postgres
+      API_EXTERNAL_URL: https://${DOMAIN}
+      GOTRUE_SITE_URL: https://${DOMAIN}
+      GOTRUE_URI_ALLOW_LIST: "*"
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_API_HOST: 0.0.0.0
+      PORT: 8081
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.25"
+
+  # ── Kong (API Gateway) ─────────────────────────────────────
+  kong:
+    image: kong:2.8.1
+    restart: unless-stopped
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /var/lib/kong/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: request-transformer,cors,key-auth,acl
+    volumes:
+      - ./supabase/kong.prod.yml:/var/lib/kong/kong.yml:ro
+    expose:
+      - "8000"
+    depends_on:
+      - auth
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.25"
+
+  # ── API (NestJS) ────────────────────────────────────────────
   api:
     build:
       context: ./apps/api
@@ -10,8 +78,12 @@ services:
       - .env.prod
     environment:
       NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
     expose:
       - "3001"
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3001/docs"]
       interval: 30s
@@ -24,15 +96,15 @@ services:
           memory: 512M
           cpus: "0.5"
 
-  # ── Web (Nginx + React SPA) ─────────────────────────────────
+  # ── Web (Nginx + React SPA) ────────────────────────────────
   web:
     build:
       context: ./apps/web
       dockerfile: Dockerfile.prod
       args:
         VITE_API_URL: /api
-        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
-        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+        VITE_SUPABASE_URL: https://${DOMAIN}
+        VITE_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}
@@ -52,4 +124,5 @@ services:
           cpus: "0.25"
 
 volumes:
+  postgres_data:
   certbot_webroot:
