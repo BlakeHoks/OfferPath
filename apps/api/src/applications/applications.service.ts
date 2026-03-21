@@ -1,8 +1,16 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { Prisma } from '@prisma/client'
+import { AppStatus, Prisma } from '@prisma/client'
 import { PrismaService } from '../prisma/prisma.service'
 import { CreateApplicationDto } from './dto/create-application.dto'
 import { UpdateApplicationDto } from './dto/update-application.dto'
+
+const STATUS_ORDER: Record<AppStatus, number> = {
+  SENT: 0,
+  HR_SCREEN: 1,
+  TECH_INTERVIEW: 2,
+  OFFER: 3,
+  REJECTED: 4,
+}
 
 @Injectable()
 export class ApplicationsService {
@@ -44,22 +52,42 @@ export class ApplicationsService {
   async update(id: string, userId: string, dto: UpdateApplicationDto) {
     const existing = await this.prisma.application.findFirst({
       where: { id, userId },
+      include: { statusHistory: { orderBy: { changedAt: 'asc' } } },
     })
     if (!existing) {
       throw new NotFoundException(`Application ${id} not found`)
     }
 
     const statusChanged = dto.status && dto.status !== existing.status
+    if (!statusChanged) {
+      return this.prisma.application.update({ where: { id }, data: dto })
+    }
+
+    const newStatus = dto.status!
+    const newOrder = STATUS_ORDER[newStatus]
+
+    // Find statuses that are "after" the new status in the funnel
+    const idsToDelete = existing.statusHistory
+      .filter((h) => STATUS_ORDER[h.status] > newOrder)
+      .map((h) => h.id)
+
+    // Check if this status already exists in history
+    const existingEntry = existing.statusHistory.find((h) => h.status === newStatus)
 
     return this.prisma.application.update({
       where: { id },
       data: {
         ...dto,
-        ...(statusChanged && {
-          statusHistory: {
-            create: { status: dto.status! },
-          },
-        }),
+        statusHistory: {
+          // Remove all entries for later stages
+          ...(idsToDelete.length > 0 && {
+            deleteMany: { id: { in: idsToDelete } },
+          }),
+          // Upsert the target status entry
+          ...(existingEntry
+            ? { update: { where: { id: existingEntry.id }, data: { changedAt: new Date() } } }
+            : { create: { status: newStatus } }),
+        },
       },
     })
   }
