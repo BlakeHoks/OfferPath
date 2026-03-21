@@ -27,7 +27,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--space-4);
 }
 
@@ -75,6 +75,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+  .widgets {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (max-width: 640px) {

@@ -158,6 +158,48 @@
   }
 }
 
+/* ─── Mobile: bottom-sheet ─── */
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .panel {
+    max-height: calc(100dvh - 32px);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation-name: panelSlideUp;
+  }
+
+  .sm, .md, .lg {
+    max-width: 100%;
+  }
+
+  .header {
+    padding: var(--space-4) var(--space-4) 0;
+  }
+
+  .body {
+    padding: var(--space-4);
+  }
+
+  .footer {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@keyframes panelSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ─── prefers-reduced-motion ─── */
 
 @media (prefers-reduced-motion: reduce) {

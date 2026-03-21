@@ -167,13 +167,15 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 900px) {
-  .metricsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+@media (max-width: 1024px) {
   .chartsGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .donutWrap {
@@ -183,6 +185,10 @@
 
 @media (max-width: 640px) {
   .metricsGrid {
-    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .metricValue {
+    font-size: var(--text-xl);
   }
 }

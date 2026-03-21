@@ -82,9 +82,20 @@
 }
 
 /* ── Responsive ── */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .column {
     flex: 1 1 0;
     min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    gap: var(--space-3);
+  }
+
+  .column {
+    flex: 0 0 calc(100vw - 48px);
+    min-height: 150px;
   }
 }

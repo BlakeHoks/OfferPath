@@ -451,16 +451,10 @@
   }
 
   .step {
-    align-items: flex-start;
-    text-align: left;
-    flex-direction: row;
-    flex-wrap: wrap;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
     gap: var(--space-3);
-  }
-
-  .stepDesc {
-    max-width: 100%;
-    flex-basis: 100%;
   }
 
   .footer .container {
@@ -470,6 +464,20 @@
 
   .nav .navLink {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .hero {
+    padding: var(--space-8) 0;
+  }
+
+  .section {
+    padding: var(--space-10) 0;
   }
 }
 
