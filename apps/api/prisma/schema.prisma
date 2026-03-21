@@ -13,9 +13,18 @@ model User {
   id             String        @id
   email          String        @unique
   telegramChatId String?
+  positions            String[]  @default([])
+  onboardingCompleted  Boolean   @default(false)
+
+  // Notification preferences
+  notifyDailyDigest  Boolean   @default(true)
+  notifyGoalReminder Boolean   @default(true)
+  notifyFollowup     Boolean   @default(true)
+  notifyFollowupDays Int       @default(7)
 
   applications   Application[]
   goals          Goal[]
+  telegramToken  TelegramLinkToken?
 
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
@@ -83,4 +92,15 @@ enum GoalType {
   DAILY
   WEEKLY
   MONTHLY
+}
+
+// ── TelegramLinkToken ─────────────────────────────────────
+// One-time token (15 min TTL) for linking a Telegram account
+model TelegramLinkToken {
+  token     String   @id
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@map("telegram_link_tokens")
 }

@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module'
 import { ApplicationsModule } from './applications/applications.module'
 import { GoalsModule } from './goals/goals.module'
 import { TelegramModule } from './telegram/telegram.module'
+import { ProfileModule } from './profile/profile.module'
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { TelegramModule } from './telegram/telegram.module'
     ApplicationsModule,
     GoalsModule,
     TelegramModule,
+    ProfileModule,
   ],
 })
 export class AppModule {}
