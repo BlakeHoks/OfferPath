@@ -21,8 +21,18 @@ const formatDateShort = (dateStr: string) => {
   return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ChartTooltip = ({ active, payload, label }: any) => {
+interface ChartTooltipPayload {
+  name: string
+  value: number
+}
+
+interface ChartTooltipProps {
+  active?: boolean
+  payload?: ChartTooltipPayload[]
+  label?: string
+}
+
+const ChartTooltip = ({ active, payload, label }: ChartTooltipProps) => {
   if (!active || !payload?.length) return null
   return (
     <div className={styles.tooltip}>

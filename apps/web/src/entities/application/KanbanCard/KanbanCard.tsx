@@ -1,4 +1,5 @@
 import { forwardRef } from 'react'
+import type { DraggableAttributes } from '@dnd-kit/core'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { Calendar, ExternalLink, Trash2 } from 'lucide-react'
@@ -16,8 +17,7 @@ interface KanbanCardProps {
 const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps & {
   style?: React.CSSProperties
   listeners?: Record<string, unknown>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  attributes?: Record<string, any>
+  attributes?: DraggableAttributes
   isDragging?: boolean
 }>(({ application, onDelete, onOpen, isDragOverlay, style, listeners, attributes, isDragging }, ref) => {
   const { id, company, position, notes, link, appliedAt } = application

@@ -23,8 +23,17 @@ const prefersReducedMotion =
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ChartTooltip = ({ active, payload }: any) => {
+interface ChartTooltipPayload {
+  name: string
+  value: number
+}
+
+interface ChartTooltipProps {
+  active?: boolean
+  payload?: ChartTooltipPayload[]
+}
+
+const ChartTooltip = ({ active, payload }: ChartTooltipProps) => {
   if (!active || !payload?.length) return null
   const { name, value } = payload[0]
   return (
