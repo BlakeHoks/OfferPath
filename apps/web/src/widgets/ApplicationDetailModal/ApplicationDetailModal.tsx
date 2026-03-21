@@ -6,7 +6,6 @@ import { useApplication, useUpdateApplication } from '@/features/applications/us
 import {
   APP_STATUS_LABEL,
   STATUS_COLOR,
-  type AppStatus,
 } from '@/entities/application/types'
 import styles from './ApplicationDetailModal.module.css'
 

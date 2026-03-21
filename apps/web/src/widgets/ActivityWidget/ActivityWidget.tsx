@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts'
-import type { TooltipProps } from 'recharts'
+
 import clsx from 'clsx'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
@@ -21,11 +21,8 @@ const formatDateShort = (dateStr: string) => {
   return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
 }
 
-const ChartTooltip = ({
-  active,
-  payload,
-  label,
-}: TooltipProps<number, string>) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ChartTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null
   return (
     <div className={styles.tooltip}>

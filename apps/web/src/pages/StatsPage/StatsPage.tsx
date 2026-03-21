@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip } from 'recharts'
-import type { TooltipProps } from 'recharts'
+
 import { TrendingUp, Target, Clock, Zap } from 'lucide-react'
 import { AppShell } from '@/widgets/AppShell/AppShell'
 import { FunnelWidget } from '@/widgets/FunnelWidget/FunnelWidget'
@@ -26,7 +26,8 @@ const prefersReducedMotion =
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
 
-const DonutTooltip = ({ active, payload }: TooltipProps<number, string>) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const DonutTooltip = ({ active, payload }: any) => {
   if (!active || !payload?.length) return null
   const { name, value } = payload[0]
   return (

@@ -16,7 +16,8 @@ interface KanbanCardProps {
 const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps & {
   style?: React.CSSProperties
   listeners?: Record<string, unknown>
-  attributes?: Record<string, unknown>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  attributes?: Record<string, any>
   isDragging?: boolean
 }>(({ application, onDelete, onOpen, isDragOverlay, style, listeners, attributes, isDragging }, ref) => {
   const { id, company, position, notes, link, appliedAt } = application

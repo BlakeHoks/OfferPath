@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip } from 'recharts'
-import type { TooltipProps } from 'recharts'
+
 import { Info } from 'lucide-react'
 import { Card } from '@/shared/ui/Card/Card'
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton'
@@ -23,7 +23,8 @@ const prefersReducedMotion =
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
 
-const ChartTooltip = ({ active, payload }: TooltipProps<number, string>) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ChartTooltip = ({ active, payload }: any) => {
   if (!active || !payload?.length) return null
   const { name, value } = payload[0]
   return (

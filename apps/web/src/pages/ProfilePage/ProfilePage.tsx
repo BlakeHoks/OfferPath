@@ -31,7 +31,7 @@ type PasswordFormValues = z.infer<typeof passwordSchema>
 
 export const ProfilePage = () => {
   const { user } = useAuth()
-  const { add } = useToastStore()
+  const { push } = useToastStore()
 
   // Telegram
   const { data: telegramStatus, isLoading: isStatusLoading } = useTelegramStatus()
@@ -69,18 +69,18 @@ export const ProfilePage = () => {
     })
 
     if (signInError) {
-      add({ variant: 'error', title: 'Неверный текущий пароль' })
+      push({ variant: 'error', title: 'Неверный текущий пароль' })
       return
     }
 
     const { error } = await supabase.auth.updateUser({ password: data.newPassword })
 
     if (error) {
-      add({ variant: 'error', title: 'Не удалось изменить пароль' })
+      push({ variant: 'error', title: 'Не удалось изменить пароль' })
       return
     }
 
-    add({ variant: 'success', title: 'Пароль успешно изменён' })
+    push({ variant: 'success', title: 'Пароль успешно изменён' })
     reset()
   }
 
@@ -106,9 +106,9 @@ export const ProfilePage = () => {
     const filtered = positions.filter((p) => p.trim().length > 0)
     try {
       await updateProfile.mutateAsync(filtered)
-      add({ variant: 'success', title: 'Должности сохранены' })
+      push({ variant: 'success', title: 'Должности сохранены' })
     } catch {
-      add({ variant: 'error', title: 'Не удалось сохранить должности' })
+      push({ variant: 'error', title: 'Не удалось сохранить должности' })
     }
   }
 
@@ -118,16 +118,16 @@ export const ProfilePage = () => {
       const { deepLink } = await generateLink.mutateAsync()
       window.open(deepLink, '_blank', 'noopener,noreferrer')
     } catch {
-      add({ variant: 'error', title: 'Не удалось сгенерировать ссылку' })
+      push({ variant: 'error', title: 'Не удалось сгенерировать ссылку' })
     }
   }
 
   const handleUnlinkTelegram = async () => {
     try {
       await unlinkTelegram.mutateAsync()
-      add({ variant: 'success', title: 'Telegram отвязан' })
+      push({ variant: 'success', title: 'Telegram отвязан' })
     } catch {
-      add({ variant: 'error', title: 'Не удалось отвязать Telegram' })
+      push({ variant: 'error', title: 'Не удалось отвязать Telegram' })
     }
   }
 
